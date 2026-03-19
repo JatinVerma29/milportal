@@ -1,0 +1,16 @@
+{
+  "name": "new-folder",
+  "version": "1.0.0",
+  "description": "This archive contains a Django project skeleton configured for SQLite and Tailwind (via CDN). **Note**: In this environment I could not run Django migrations to build a sqlite DB for you, so this package is 'ready-to-run' but you must run a small setup locally.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "tailwindcss": "^3.4.10"
+  }
+}

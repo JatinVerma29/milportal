@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="bg-white rounded shadow p-6 max-w-md mx-auto">
+  <h2 class="text-lg font-semibold">Confirm Delete</h2>
+  <p class="mt-2">Are you sure you want to delete {{ object.name }}?</p>
+  <form method="post" class="mt-4">{% csrf_token %}
+    <button type="submit" class="bg-red-600 text-white px-3 py-2 rounded">Delete</button>
+    <a href="{% url 'inventory:equipment_detail' object.pk %}" class="ml-2 px-3 py-2 rounded border">Cancel</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in { animation: fadeIn 0.7s ease-in-out forwards; }
+  .zoom-hover img { transition: transform 0.4s ease; }
+  .zoom-hover:hover img { transform: scale(1.05); }
+</style>
+
+<main class="relative min-h-screen bg-cover bg-center"
+  style="background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('{% static "images/military_bg.jpg" %}');">
+  
+  <div class="absolute inset-0 backdrop-blur-sm"></div>
+
+  <div class="relative z-10 p-8 fade-in">
+    <div class="max-w-5xl mx-auto bg-white/10 backdrop-blur-lg rounded-2xl shadow-2xl text-white p-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      
+      <!-- 📷 MEDIA BLOCK (image + optional local video or link) -->
+      <div class="zoom-hover rounded-xl overflow-hidden shadow-lg space-y-6">
+        {% if object.image %}
+          <img src="{{ object.image.url }}" alt="{{ object.name }}" class="w-full h-auto rounded-lg shadow">
+        {% else %}
+          <img src="{% static 'images/placeholder.png' %}" alt="No image available" class="w-full h-auto rounded-lg shadow">
+        {% endif %}
+
+        {% if object.video %}
+          <div>
+            <h3 class="text-lg font-semibold mb-2 text-white">Demo Video</h3>
+            <video controls class="w-full rounded-xl shadow-lg">
+              <source src="{{ object.video.url }}" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        {% elif object.video_url %}
+          <div>
+            <h3 class="text-lg font-semibold mb-2 text-white">Demonstration Video</h3>
+            {% if 'youtube.com' in object.video_url or 'youtu.be' in object.video_url %}
+              <iframe
+                width="100%"
+                height="300"
+                src="{{ object.video_url|cut:'watch?v='|add:'embed/' }}"
+                frameborder="0"
+                allowfullscreen
+                class="rounded-lg shadow-md">
+              </iframe>
+            {% else %}
+              <video width="100%" height="300" controls class="rounded-lg shadow-md">
+                <source src="{{ object.video_url }}" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- ℹ️ INFO BLOCK -->
+      <div>
+        <h1 class="text-4xl font-bold mb-2">{{ object.name }}</h1>
+        <p class="text-gray-200 mb-4">{{ object.description|default:"No description available." }}</p>
+
+        <ul class="space-y-2 text-gray-100">
+          <li><strong>Category:</strong> {{ object.category }}</li>
+          <li><strong>Manufacturer:</strong> {{ object.manufacturer|default:"Unknown" }}</li>
+          <li><strong>Year Inducted:</strong> {{ object.year_inducted|default:"—" }}</li>
+          <li><strong>Status:</strong> {{ object.status|capfirst }}</li>
+          <li><strong>Quantity:</strong> {{ object.quantity }}</li>
+        </ul>
+
+        <!-- 📊 CHART -->
+        <div class="mt-8 bg-white/10 backdrop-blur-md p-6 rounded-2xl shadow-lg">
+          <h3 class="text-xl font-semibold mb-4 text-white">Equipment Statistics</h3>
+          <canvas id="equipmentChart" class="w-full h-64"></canvas>
+        </div>
+
+        <!-- ⚙️ SPECS -->
+        {% if object.specs %}
+        <div class="mt-6">
+          <button id="toggleSpecs" 
+                  class="bg-gray-800 hover:bg-gray-700 text-sm px-3 py-1 rounded transition">
+            Show Specifications
+          </button>
+          <pre id="specBlock" class="hidden mt-3 bg-black/60 text-gray-100 p-3 rounded text-sm overflow-x-auto">
+{{ pretty_specs|default:object.specs }}
+          </pre>
+        </div>
+        {% endif %}
+
+        <!-- 🔘 BUTTONS -->
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="{% url 'inventory:equipment_list' %}" 
+             class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-4 py-2 rounded-lg shadow transition">
+             ← Back to Inventory
+          </a>
+          {% if can_edit %}
+            <a href="{% url 'inventory:equipment_edit' object.pk %}" 
+               class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-4 py-2 rounded-lg shadow transition">
+               Edit
+            </a>
+            <a href="{% url 'inventory:equipment_delete' object.pk %}" 
+               class="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-2 rounded-lg shadow transition">
+               Delete
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Parallax -->
+<script>
+window.addEventListener('scroll', () => {
+  const bg = document.querySelector('main');
+  if (bg) bg.style.backgroundPositionY = window.scrollY * 0.3 + 'px';
+});
+</script>
+
+<!-- Dynamic Chart -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const ctx = document.getElementById("equipmentChart");
+  if (!ctx) return;
+  const chartData = JSON.parse('{{ chart_data_json|safe }}');
+  if (!chartData.labels || !chartData.values) return;
+
+  const chartType = chartData.title.toLowerCase().includes('performance') ? 'radar' : 'bar';
+  new Chart(ctx, {
+    type: chartType,
+    data: {
+      labels: chartData.labels,
+      datasets: [{
+        label: chartData.title,
+        data: chartData.values,
+        backgroundColor: chartType === 'radar'
+          ? 'rgba(59,130,246,0.4)' : 'rgba(37,99,235,0.6)',
+        borderColor: chartType === 'radar'
+          ? 'rgba(59,130,246,1)' : 'rgba(37,99,235,1)',
+        borderWidth: 2,
+        borderRadius: 6,
+        pointBackgroundColor: chartType === 'radar' ? '#3b82f6' : undefined,
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: chartType === 'radar' ? {} : {
+        y: { beginAtZero: true, ticks: { color: 'white' }, grid: { color: 'rgba(255,255,255,0.1)' } },
+        x: { ticks: { color: 'white' }, grid: { color: 'rgba(255,255,255,0.1)' } },
+      },
+      plugins: {
+        legend: { labels: { color: 'white' } },
+        title: { display: true, text: chartData.title, color: 'white' }
+      },
+    }
+  });
+});
+</script>
+
+<script src="{% static 'js/equipment_detail.js' %}"></script>
+{% endblock %}

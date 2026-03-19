@@ -1,0 +1,35 @@
+[
+  {
+    "model": "inventory.equipment",
+    "pk": 1,
+    "fields": {
+      "name": "INSAS Rifle",
+      "category": "small_arms",
+      "manufacturer": "ARDE / OFB",
+      "year_inducted": 1998,
+      "status": "active",
+      "quantity": 300000,
+      "description": "Indian Small Arms System assault rifle",
+      "specs": {
+        "caliber": "5.56x45mm",
+        "notes": "being phased out"
+      }
+    }
+  },
+  {
+    "model": "inventory.equipment",
+    "pk": 2,
+    "fields": {
+      "name": "Dhanush Howitzer",
+      "category": "artillery",
+      "manufacturer": "OFB",
+      "year_inducted": 2018,
+      "status": "active",
+      "quantity": 114,
+      "description": "155mm towed howitzer developed in India",
+      "specs": {
+        "range_km": 36
+      }
+    }
+  }
+]

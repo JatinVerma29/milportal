@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Dashboard</h1>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <!-- Chart Section -->
+  <div class="bg-white rounded-2xl shadow-md p-6 hover:shadow-xl transition-shadow duration-300">
+    <h3 class="font-semibold text-lg mb-3">Inventory by Category</h3>
+    <canvas id="categoryChart" height="180"></canvas>
+  </div>
+
+  <!-- Recent Assets Section -->
+  <div class="bg-white rounded-2xl shadow-md p-6 hover:shadow-xl transition-shadow duration-300">
+    <h3 class="font-semibold text-lg mb-4">Recent Assets</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {% for e in equipments %}
+      <div class="bg-gray-50 rounded-xl overflow-hidden border border-gray-200 hover:scale-[1.02] transition-transform duration-300">
+        {% if e.image %}
+          <img src="{{ e.image.url }}" alt="{{ e.name }}" class="w-full h-40 object-cover">
+        {% else %}
+          <img src="{% static 'img/placeholder.jpg' %}" alt="No image" class="w-full h-40 object-cover opacity-70">
+        {% endif %}
+        <div class="p-3">
+          <h4 class="font-semibold text-gray-800">{{ e.name }}</h4>
+          <p class="text-sm text-gray-500">Qty: {{ e.quantity }}</p>
+          <p class="text-xs text-gray-400 mt-1 italic">{{ e.category }}</p>
+        </div>
+      </div>
+      {% empty %}
+        <p class="text-gray-500">No assets found.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script>
+  // Bar Chart Setup
+  const categoryData = {{ category_data|safe }};
+  const labels = Object.keys(categoryData);
+  const data = Object.values(categoryData);
+
+  const ctx = document.getElementById('categoryChart');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'Quantity',
+        data: data,
+        backgroundColor: 'rgba(37, 99, 235, 0.5)',
+        borderColor: 'rgba(37, 99, 235, 1)',
+        borderWidth: 1,
+        borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        y: { beginAtZero: true }
+      }
+    }
+  });
+
+  // Smooth fade-in for cards
+  document.addEventListener("DOMContentLoaded", () => {
+    const cards = document.querySelectorAll('.bg-gray-50');
+    cards.forEach((card, i) => {
+      card.style.opacity = 0;
+      setTimeout(() => {
+        card.style.transition = "opacity 0.6s ease";
+        card.style.opacity = 1;
+      }, i * 100);
+    });
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<main class="bg-gradient-to-b from-gray-900 via-gray-800 to-black text-white min-h-screen py-12">
+  <div class="text-center py-10 fade-in">
+    <h1 class="text-4xl font-extrabold text-indigo-400 mb-6 uppercase tracking-wide">
+      Indian Armed Forces Achievements
+    </h1>
+    <p class="text-gray-300 max-w-3xl mx-auto mb-12 text-lg leading-relaxed">
+      Honoring the valor, discipline, and innovation of the <span class="text-indigo-400 font-semibold">Indian Army</span>, 
+      <span class="text-blue-400 font-semibold">Air Force</span>, and 
+      <span class="text-teal-400 font-semibold">Navy</span> — 
+      safeguarding the nation across land, sea, and air.
+    </p>
+  </div>
+
+  <!-- ====== ARMY ====== -->
+  <section class="mb-20 px-6 md:px-12">
+    <h2 class="text-3xl font-bold text-red-400 text-center mb-4">Indian Army</h2>
+    <p class="text-gray-300 text-center max-w-3xl mx-auto mb-8">
+      The Indian Army stands as one of the most battle-hardened forces in the world. 
+      From <span class="font-semibold text-white">Operation Vijay</span> in Kargil to peacekeeping missions across the globe, 
+      its resilience defines the spirit of India’s defense.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {% for eq in army_equipment %}
+        <div class="bg-gray-800 rounded-xl shadow-lg overflow-hidden hover:scale-[1.03] transition transform">
+          {% if eq.image %}
+            <img src="{{ eq.image.url }}" alt="{{ eq.name }}" class="w-full h-48 object-cover">
+          {% endif %}
+          <div class="p-5">
+            <h3 class="text-xl font-semibold text-indigo-400 mb-2">{{ eq.name }}</h3>
+            <p class="text-gray-400 mb-3">{{ eq.category|title }}</p>
+            <p class="text-sm text-gray-300 line-clamp-3">{{ eq.description|default:"No description available." }}</p>
+          </div>
+        </div>
+      {% empty %}
+        <!-- Default ARMY showcase cards -->
+        <div class="bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+          <img src="{% static 'images/arjun-tank.jpg' %}" alt="Arjun MBT" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <h3 class="text-xl font-semibold text-indigo-400 mb-2">Arjun Main Battle Tank</h3>
+            <p class="text-gray-400 mb-3">Tank</p>
+            <p class="text-sm text-gray-300">Indigenous 3rd generation tank equipped with advanced fire control and composite armor.</p>
+          </div>
+        </div>
+        <div class="bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+          <img src="{% static 'images/pinaka-mlrs.jpg' %}" alt="Pinaka MLRS" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <h3 class="text-xl font-semibold text-indigo-400 mb-2">Pinaka Multi-Barrel Rocket Launcher</h3>
+            <p class="text-gray-400 mb-3">Artillery</p>
+            <p class="text-sm text-gray-300">Versatile Indian-made rocket system with high mobility and rapid fire capability.</p>
+          </div>
+        </div>
+        <div class="bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+          <img src="{% static 'images/t-90-bhishma.jpg' %}" alt="T-90 Bhishma" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <h3 class="text-xl font-semibold text-indigo-400 mb-2">T-90 Bhishma</h3>
+            <p class="text-gray-400 mb-3">Tank</p>
+            <p class="text-sm text-gray-300">Main battle tank integrating Russian design with Indian systems for superior performance.</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-10">
+      <p class="italic text-gray-400">“Service Before Self.”</p>
+    </div>
+  </section>
+
+  <!-- ====== AIR FORCE ====== -->
+  <section class="mb-20 px-6 md:px-12">
+    <h2 class="text-3xl font-bold text-blue-400 text-center mb-4">Indian Air Force</h2>
+    <p class="text-gray-300 text-center max-w-3xl mx-auto mb-8">
+      The Indian Air Force has consistently demonstrated air superiority — from the 
+      <span class="font-semibold text-white">Balakot Airstrike</span> to humanitarian operations in global crises. 
+      The IAF embodies speed, precision, and technological mastery.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {% for eq in airforce_equipment %}
+        <div class="bg-gray-800 rounded-xl shadow-lg overflow-hidden hover:scale-[1.03] transition transform">
+          {% if eq.image %}
+            <img src="{{ eq.image.url }}" alt="{{ eq.name }}" class="w-full h-48 object-cover">
+          {% endif %}
+          <div class="p-5">
+            <h3 class="text-xl font-semibold text-indigo-400 mb-2">{{ eq.name }}</h3>
+            <p class="text-gray-400 mb-3">{{ eq.category|title }}</p>
+            <p class="text-sm text-gray-300 line-clamp-3">{{ eq.description|default:"No description available." }}</p>
+          </div>
+        </div>
+      {% empty %}
+        <!-- Default AIR FORCE showcase cards -->
+        <div class="bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+          <img src="{% static 'images/su-30mki.jpg' %}" alt="Su-30MKI" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <h3 class="text-xl font-semibold text-indigo-400 mb-2">Sukhoi Su-30MKI</h3>
+            <p class="text-gray-400 mb-3">Multirole Fighter</p>
+            <p class="text-sm text-gray-300">Twin-seat air dominance fighter with advanced avionics and supersonic capabilities.</p>
+          </div>
+        </div>
+        <div class="bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+          <img src="{% static 'images/tejas.jpg' %}" alt="Tejas Fighter" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <h3 class="text-xl font-semibold text-indigo-400 mb-2">HAL Tejas</h3>
+            <p class="text-gray-400 mb-3">Light Combat Aircraft</p>
+            <p class="text-sm text-gray-300">India’s indigenous 4.5-gen fighter built for agility, precision, and multi-role missions.</p>
+          </div>
+        </div>
+        <div class="bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+          <img src="{% static 'images/rafale.jpg' %}" alt="Rafale" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <h3 class="text-xl font-semibold text-indigo-400 mb-2">Dassault Rafale</h3>
+            <p class="text-gray-400 mb-3">Multirole Fighter</p>
+            <p class="text-sm text-gray-300">Cutting-edge French jet offering precision strikes and superior electronic warfare systems.</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-10">
+      <p class="italic text-gray-400">“Touch the Sky with Glory.”</p>
+    </div>
+  </section>
+
+  <!-- ====== NAVY ====== -->
+  <section class="mb-20 px-6 md:px-12">
+    <h2 class="text-3xl font-bold text-teal-400 text-center mb-4">Indian Navy</h2>
+    <p class="text-gray-300 text-center max-w-3xl mx-auto mb-8">
+      With operations from the Arabian Sea to the Indo-Pacific, the Navy continues to modernize with indigenous powerhouses like 
+      <span class="font-semibold text-white">INS Vikrant</span> and <span class="font-semibold text-white">INS Arihant</span>.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {% for eq in navy_equipment %}
+        <div class="bg-gray-800 rounded-xl shadow-lg overflow-hidden hover:scale-[1.03] transition transform">
+          {% if eq.image %}
+            <img src="{{ eq.image.url }}" alt="{{ eq.name }}" class="w-full h-48 object-cover">
+          {% endif %}
+          <div class="p-5">
+            <h3 class="text-xl font-semibold text-indigo-400 mb-2">{{ eq.name }}</h3>
+            <p class="text-gray-400 mb-3">{{ eq.category|title }}</p>
+            <p class="text-sm text-gray-300 line-clamp-3">{{ eq.description|default:"No description available." }}</p>
+          </div>
+        </div>
+      {% empty %}
+        <!-- Default NAVY showcase cards -->
+        <div class="bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+          <img src="{% static 'images/ins-vikrant.jpg' %}" alt="INS Vikrant" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <h3 class="text-xl font-semibold text-indigo-400 mb-2">INS Vikrant</h3>
+            <p class="text-gray-400 mb-3">Aircraft Carrier</p>
+            <p class="text-sm text-gray-300">India’s first indigenous aircraft carrier showcasing naval self-reliance.</p>
+          </div>
+        </div>
+        <div class="bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+          <img src="{% static 'images/ins-arihant.jpg' %}" alt="INS Arihant" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <h3 class="text-xl font-semibold text-indigo-400 mb-2">INS Arihant</h3>
+            <p class="text-gray-400 mb-3">Ballistic Submarine</p>
+            <p class="text-sm text-gray-300">Nuclear-powered submarine completing India’s nuclear triad.</p>
+          </div>
+        </div>
+        <div class="bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+          <img src="{% static 'images/ins-kolkata.jpg' %}" alt="INS Kolkata" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <h3 class="text-xl font-semibold text-indigo-400 mb-2">INS Kolkata</h3>
+            <p class="text-gray-400 mb-3">Destroyer</p>
+            <p class="text-sm text-gray-300">Stealth guided-missile destroyer equipped with advanced sensors and BrahMos missiles.</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-10">
+      <p class="italic text-gray-400">“May the Lord of the Oceans be Auspicious Unto Us.”</p>
+    </div>
+  </section>
+</main>
+
+<style>
+  .fade-in { animation: fadeIn 0.8s ease-out forwards; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .line-clamp-3 {
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+</style>
+{% endblock %}

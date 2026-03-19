@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% load static %}
+
+
+
+<section class="py-16 bg-gray-900 text-white">
+  <div class="max-w-6xl mx-auto text-center px-6">
+    <h1 class="text-4xl font-bold text-indigo-400 mb-6">About Military Equipment Management Portal</h1>
+
+    <p class="text-gray-300 text-lg leading-relaxed mb-10">
+      The <strong>Military Equipment Management Portal</strong> is a digital system built to streamline defense asset
+      tracking and analytics for the <span class="text-indigo-400">Indian Armed Forces</span> — including the Army, Navy, and Air Force.
+      This portal ensures better decision-making, reduces paperwork, and supports mission readiness through
+      efficient equipment management.
+    </p>
+
+    <!-- ===== Mission, Vision, Tech ===== -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 mt-10">
+      <div class="bg-gray-800 p-6 rounded-xl shadow-md hover:bg-gray-700 transition">
+        <h3 class="text-2xl font-semibold text-indigo-400 mb-2">⚙️ Mission</h3>
+        <p class="text-gray-400">To bring defense logistics and asset tracking into the digital era with automation and analytics.</p>
+      </div>
+
+      <div class="bg-gray-800 p-6 rounded-xl shadow-md hover:bg-gray-700 transition">
+        <h3 class="text-2xl font-semibold text-indigo-400 mb-2">🎯 Vision</h3>
+        <p class="text-gray-400">To empower the defense sector with secure, efficient, and data-driven inventory systems.</p>
+      </div>
+
+      <div class="bg-gray-800 p-6 rounded-xl shadow-md hover:bg-gray-700 transition">
+        <h3 class="text-2xl font-semibold text-indigo-400 mb-2">🧠 Technology</h3>
+        <p class="text-gray-400">Built using Django (Python), Tailwind CSS, and Chart.js — ensuring scalability, security, and real-time insights.</p>
+      </div>
+    </div>
+
+    <!-- ===== Team Section ===== -->
+    {% load static %}
+
+<div class="mt-20">
+  <h2 class="text-3xl font-bold text-indigo-400 mb-10 text-center">👨‍💻 Our Team</h2>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 justify-center">
+
+    <!-- Team Member 1 -->
+    <div class="bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-indigo-600/50 hover:scale-105 transform transition relative group">
+      <img src="{% static 'images/member2.jpeg' %}" 
+           alt="Jatin Verma" 
+           class="w-40 h-40 rounded-full mx-auto mb-4 border-4 border-indigo-400 object-cover">
+      <h3 class="text-xl font-semibold text-white text-center">Jatin Verma</h3>
+      <p class="text-gray-400 text-sm text-center mb-4">Backend Developer (Django, Database), Data Analyst</p>
+      <button onclick="toggleDetails('jatin-verma')" class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-1 rounded-lg mx-auto block">
+        More Details
+      </button>
+
+      <!-- Hidden Bio -->
+      <div id="jatin-verma" class="hidden absolute inset-0 bg-gray-900 bg-opacity-95 p-6 rounded-2xl text-sm text-gray-300 text-left overflow-y-auto">
+        <h3 class="text-lg font-bold text-indigo-400 mb-2">About Jatin Verma</h3>
+        <p>Jatin Verma is the Backend Developer responsible for designing the database models, authentication system, and report generation modules. 
+        His expertise lies in Django ORM, REST APIs, and data visualization with Chart.js and Matplotlib.</p>
+        <button onclick="toggleDetails('jatin-verma')" class="mt-4 bg-red-500 hover:bg-red-600 text-white px-4 py-1 rounded-lg">Close</button>
+      </div>
+    </div>
+
+    <!-- Team Member 2 -->
+    <div class="bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-indigo-600/50 hover:scale-105 transform transition relative group">
+      <img src="{% static 'images/member1.jpeg' %}" 
+           alt="Jatin Saini" 
+           class="w-40 h-40 rounded-full mx-auto mb-4 border-4 border-indigo-400 object-cover">
+      <h3 class="text-xl font-semibold text-white text-center">Jatin Saini</h3>
+      <p class="text-gray-400 text-sm text-center mb-4">Frontend Developer (UI/UX, Tailwind, JS)</p>
+      <button onclick="toggleDetails('jatin-saini')" class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-1 rounded-lg mx-auto block">
+        More Details
+      </button>
+
+      <!-- Hidden Bio -->
+      <div id="jatin-saini" class="hidden absolute inset-0 bg-gray-900 bg-opacity-95 p-6 rounded-2xl text-sm text-gray-300 text-left overflow-y-auto">
+        <h3 class="text-lg font-bold text-indigo-400 mb-2">About Jatin Saini</h3>
+        <p>Jatin Saini is the Frontend Developer in charge of the user interface design, animations, and responsive layouts. 
+        He ensures seamless interaction across all devices using Tailwind CSS and JavaScript for dynamic components.</p>
+        <button onclick="toggleDetails('jatin-saini')" class="mt-4 bg-red-500 hover:bg-red-600 text-white px-4 py-1 rounded-lg">Close</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function toggleDetails(id) {
+  const element = document.getElementById(id);
+  element.classList.toggle('hidden');
+}
+</script>
+
+  </div>
+</div>
+
+      </div>
+    </div>
+
+    <!-- ===== Contact Section ===== -->
+    <div class="mt-20 text-center">
+      <h2 class="text-3xl font-bold text-indigo-400 mb-6">📞 Contact Us</h2>
+      <p class="text-gray-300 mb-4">Got questions, feedback, or collaboration ideas?</p>
+
+      <div class="bg-gray-800 rounded-lg p-6 inline-block">
+        <p class="text-gray-400">📧 Email: <a href="mailto:milportal.support@gmail.com" class="text-indigo-400 hover:underline">milportal.support@gmail.com</a></p>
+        <p class="text-gray-400">📍 Location: Ambala Cantt , Haryana, India</p>
+        <p class="text-gray-400">📞 Phone: +91 981**163**</p>
+      </div>
+    </div>
+
+    <div class="mt-16 border-t border-gray-700 pt-8 text-gray-400 text-sm">
+      <p>Developed by <strong>BKC Defense Tech Team</strong> — BKC College Project, 2025.</p>
+      <p>Version 1.0 | Secure | Scalable | Data-driven</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
